@@ -22,6 +22,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
@@ -369,6 +370,7 @@ public class ConfigManager
             field.setBoolean( this.configurableClassInstance, Boolean.parseBoolean( value ) );
         }
         else if ( fieldTypeClass.isAssignableFrom( ArrayList.class ) )
+        // The type in the config file can be List or any subclass, but this method will assign an ArrayList to it
         {
             Type[] actualTypeArguments = ((ParameterizedType) field.getGenericType()).getActualTypeArguments();
 
@@ -391,7 +393,6 @@ public class ConfigManager
             }
             else if ( arrayTypeParameter.isAssignableFrom( String.class ) )
             {
-
                 ArrayList<String> list = new ArrayList<>( Arrays.asList( arrayValues ) );
 
                 field.set( this.configurableClassInstance, list );
@@ -408,7 +409,7 @@ public class ConfigManager
             else
             {
                 throw new UnsupportedOperationException( "Unsupported data type " + arrayTypeParameter.getName()
-                    + " for ArrayList field " + field.getName() );
+                    + " for List field " + field.getName() );
             }
         }
         else
@@ -532,8 +533,7 @@ public class ConfigManager
             Class<?> arrayTypeParameter = (Class<?>) actualTypeArguments[0];
 
             // Treat everything as Objects
-            ArrayList<?> array;
-            array = (ArrayList<?>) field.get( instance );
+            List<?> array = (List<?>) field.get( instance );
 
             StringBuilder arrayString = new StringBuilder( "[" );
             for ( int i = 0; i < array.size(); i++ )

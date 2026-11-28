@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -41,9 +42,9 @@ public class ConfigManagerTest
         @IgnoreConfig
         public static String IGNORED_FIELD = ":O";
 
-        public static ArrayList<Integer> STATIC_INT_ARRAYLIST
+        public static List<Integer> STATIC_INT_ARRAYLIST
                 = new ArrayList<>( Arrays.asList( 2, 4, 6, 8, 10 ) );
-        public static ArrayList<String> STATIC_STRING_ARRAYLIST
+        public static List<String> STATIC_STRING_ARRAYLIST
                 = new ArrayList<>( Arrays.asList( "hello", "world" ) );
         
         
@@ -58,9 +59,9 @@ public class ConfigManagerTest
         @IgnoreConfig
         public String instanceIgnoredField = "hello";
 
-        public ArrayList<Integer> instanceIntArrayList
+        public List<Integer> instanceIntArrayList
                 = new ArrayList<>( Arrays.asList( 2, 4, 6, 8, 10 ) );
-        public ArrayList<String> instanceStringArrayList
+        public List<String> instanceStringArrayList
                 = new ArrayList<>( Arrays.asList( "hello", "beautiful", "world" ) );
     }
 
@@ -115,9 +116,9 @@ public class ConfigManagerTest
         public static double STATIC_DOUBLE = Math.sqrt( 2 );
         public static boolean STATIC_BOOL = true;
 
-        public static ArrayList<Integer> STATIC_INT_ARRAYLIST
+        public static List<Integer> STATIC_INT_ARRAYLIST
                 = new ArrayList<>( Arrays.asList( 2, 4, 6, 8, 10 ) );
-        public static ArrayList<String> STATIC_STRING_ARRAYLIST
+        public static List<String> STATIC_STRING_ARRAYLIST
                 = new ArrayList<>( Arrays.asList( "hello", "world" ) );
         
         public int instanceInt = 42;
@@ -127,9 +128,9 @@ public class ConfigManagerTest
         public double instanceDouble = Math.sqrt( 2 );
         public boolean instanceBool = true;
 
-        public ArrayList<Integer> instanceIntArrayList
+        public List<Integer> instanceIntArrayList
                 = new ArrayList<>( Arrays.asList( 2, 4, 6, 8, 10 ) );
-        public ArrayList<String> instanceStringArrayList
+        public List<String> instanceStringArrayList
                 = new ArrayList<>( Arrays.asList( "hello", "beautiful", "world" ) );
     }
 
